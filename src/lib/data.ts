@@ -109,21 +109,9 @@ export const forumTopics = [
     },
 ];
 
-export const dashboardTrendsData = [
-  { date: 'Jan 24', "Stress": 28, "Anxiety": 20, "Depression": 15 },
-  { date: 'Feb 24', "Stress": 35, "Anxiety": 25, "Depression": 18 },
-  { date: 'Mar 24', "Stress": 45, "Anxiety": 30, "Depression": 22 },
-  { date: 'Apr 24', "Stress": 55, "Anxiety": 40, "Depression": 28 },
-  { date: 'May 24', "Stress": 40, "Anxiety": 35, "Depression": 25 },
-];
+export const dashboardTrendsData: { date: string; Stress: number; Anxiety: number; Depression: number; }[] = [];
 
-export const dashboardIssuesData = [
-  { issue: 'Academic Stress', students: 400, fill: 'hsl(var(--chart-1))' },
-  { issue: 'Anxiety', students: 300, fill: 'hsl(var(--chart-2))' },
-  { issue: 'Sleep Problems', students: 250, fill: 'hsl(var(--chart-3))' },
-  { issue: 'Social Isolation', students: 200, fill: 'hsl(var(--chart-4))' },
-  { issue: 'Depression', students: 150, fill: 'hsl(var(--chart-5))' },
-];
+export const dashboardIssuesData: { issue: string; students: number; fill: string; }[] = [];
 
 // This is no longer the source of truth for user data
 // export const users = {
