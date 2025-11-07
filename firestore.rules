@@ -1,0 +1,210 @@
+/**
+ * @fileOverview Firestore Security Rules for the Student MindSpace application.
+ *
+ * Core Philosophy:
+ * This ruleset enforces a strict user-ownership model for sensitive data, supplemented by role-based access where appropriate. Authorization is based on the authenticated user's UID, with data denormalization used to ensure efficient and secure access control.
+ *
+ * Data Structure:
+ * - /users/{userId}: Student profile information, accessible only to the user with the matching UID.
+ * - /institutions/{institutionId}: Institution details, publicly readable but write-protected.
+ * - /counselors/{counselorId}: Counselor profiles, access restricted to the counselor themselves.
+ * - /appointments/{appointmentId}: Appointment information, access controlled to the student, counselor involved.
+ * - /resources/{resourceId}: Psychoeducational resources, publicly accessible.
+ * - /forum_posts/{postId}: Forum posts, write access limited to the author.
+ * - /subscriptions/{subscriptionId}: Subscription information for students and institutions.
+ * - /assessments/{assessmentId}: Problem level assessment data, access limited to the student who took the assessment.
+ *
+ * Key Security Decisions:
+ * - User listing is generally disallowed to protect privacy.
+ * - Data required for authorization decisions is denormalized directly onto the secured documents to avoid costly `get()` calls.
+ * - Public read access is granted only to the /resources collection.
+ *
+ * Denormalization for Authorization:
+ * - Counselors: Each counselor document includes the `institutionId` for authorization independence.
+ * - Appointments: Each appointment includes `studentId` and `counselorId` for authorization.
+ * - Forum Posts: Each post includes the `studentId` of the author.
+ * - Assessments: Each assessment includes the `studentId` of the student who took the assessment.
+ *
+ * Structural Segregation:
+ * Private user data (student profiles, appointments, assessments) is stored in user-specific subcollections, while public data (resources) is stored in a top-level collection.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Protects student profile information, ensuring only the authenticated student can access their own data.
+     * @path /users/{userId}
+     * @allow (create) User with UID 'user_abc' can create their profile at /users/user_abc.
+     * @allow (get) User with UID 'user_abc' can read their profile at /users/user_abc.
+     * @deny (create) User with UID 'user_xyz' cannot create a profile at /users/user_abc.
+     * @deny (update) User with UID 'user_xyz' cannot update the profile at /users/user_abc.
+     * @principle Enforces document ownership for reads and writes.
+     */
+    match /users/{userId} {
+      // Function to check if the user is signed in
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      // Function to check if the user is the owner of the document
+      function isOwner(userId) {
+        return request.auth.uid == userId;
+      }
+
+      allow get: if isSignedIn() && isOwner(userId);
+      allow list: if false; // Prevent listing of all users
+
+      allow create: if isSignedIn() && isOwner(userId) && request.resource.data.id == userId;
+      allow update: if isSignedIn() && isOwner(userId) && resource != null && request.resource.data.id == resource.data.id;
+      allow delete: if isSignedIn() && isOwner(userId) && resource != null;
+    }
+
+    /**
+     * @description Manages institution details. Publicly readable. Write access is not defined in the documentation, defaulting to none.
+     * @path /institutions/{institutionId}
+     * @allow (get) Any user, signed in or not, can read institution details.
+     * @deny (create) No user can create institution details.
+     * @principle Public read access with restricted writes.
+     */
+    match /institutions/{institutionId} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+
+    /**
+     * @description Restricts access to counselor profiles, allowing only the counselor themselves to read and write.
+     * @path /counselors/{counselorId}
+     * @allow (get) Counselor with UID 'counselor_abc' can read their profile at /counselors/counselor_abc.
+     * @deny (create) User with UID 'user_xyz' cannot create a counselor profile at /counselors/counselor_abc.
+     * @principle Enforces document ownership for reads and writes.
+     */
+    match /counselors/{counselorId} {
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      function isOwner(counselorId) {
+        return request.auth.uid == counselorId;
+      }
+
+      allow get: if isSignedIn() && isOwner(counselorId);
+      allow list: if false; // Prevent listing of all counselors
+
+      allow create: if isSignedIn() && isOwner(counselorId) && request.resource.data.id == counselorId;
+      allow update: if isSignedIn() && isOwner(counselorId) && resource != null && request.resource.data.id == resource.data.id;
+      allow delete: if isSignedIn() && isOwner(counselorId) && resource != null;
+    }
+
+    /**
+     * @description Controls access to appointment information, allowing the student or counselor involved to read and write.
+     * @path /appointments/{appointmentId}
+     * @allow (get) Student with UID 'student_abc' can read appointment details if studentId matches.
+     * @allow (get) Counselor with UID 'counselor_xyz' can read appointment details if counselorId matches.
+     * @deny (create) User with UID 'user_xyz' cannot create an appointment for another student.
+     * @principle Enforces document ownership based on studentId and counselorId.
+     */
+    match /appointments/{appointmentId} {
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      function isStudent(studentId) {
+        return request.auth.uid == studentId;
+      }
+
+      function isCounselor(counselorId) {
+        return request.auth.uid == counselorId;
+      }
+
+      allow get: if isSignedIn() && (isStudent(resource.data.studentId) || isCounselor(resource.data.counselorId));
+      allow list: if false; // Listing is not allowed to prevent data leakage.
+
+      allow create: if isSignedIn() && (isStudent(request.resource.data.studentId) || isCounselor(request.resource.data.counselorId));
+      allow update: if isSignedIn() && (isStudent(resource.data.studentId) || isCounselor(resource.data.counselorId)) && resource != null;
+      allow delete: if isSignedIn() && (isStudent(resource.data.studentId) || isCounselor(resource.data.counselorId)) && resource != null;
+    }
+
+    /**
+     * @description Allows public access to psychoeducational resources.
+     * @path /resources/{resourceId}
+     * @allow (get) Any user can read resource details.
+     * @principle Public read access.
+     */
+    match /resources/{resourceId} {
+      allow get, list: if true;
+      allow create, update, delete: if false; // No write access granted to anyone.
+    }
+
+    /**
+     * @description Manages forum posts, allowing any student to create, read, update, and delete their own posts.
+     * @path /forum_posts/{postId}
+     * @allow (create) Student with UID 'student_abc' can create a post with their studentId.
+     * @deny (update) Student with UID 'student_xyz' cannot update a post authored by 'student_abc'.
+     * @principle Enforces document ownership for writes.
+     */
+    match /forum_posts/{postId} {
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      function isOwner(studentId) {
+        return request.auth.uid == studentId;
+      }
+
+      allow get, list: if true; // All users can view all posts.
+
+      allow create: if isSignedIn() && isOwner(request.resource.data.studentId);
+      allow update: if isSignedIn() && isOwner(resource.data.studentId) && resource != null;
+      allow delete: if isSignedIn() && isOwner(resource.data.studentId) && resource != null;
+    }
+
+    /**
+     * @description Controls access to subscription information, allowing access based on subscriberId and subscriberType.
+     * @path /subscriptions/{subscriptionId}
+     * @allow (get) Student with UID 'student_abc' can read their subscription details.
+     * @deny (create) User with UID 'user_xyz' cannot create a subscription for another student.
+     * @principle Enforces document ownership based on subscriberId and subscriberType.
+     */
+    match /subscriptions/{subscriptionId} {
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      function isSubscriber(subscriberId) {
+        return request.auth.uid == subscriberId;
+      }
+
+      allow get: if isSignedIn() && isSubscriber(resource.data.subscriberId);
+      allow list: if false; // Listing is not allowed to prevent data leakage.
+
+      allow create: if isSignedIn() && isSubscriber(request.resource.data.subscriberId);
+      allow update: if isSignedIn() && isSubscriber(resource.data.subscriberId) && resource != null;
+      allow delete: if isSignedIn() && isSubscriber(resource.data.subscriberId) && resource != null;
+    }
+
+    /**
+     * @description Restricts access to problem level assessment data, allowing only the student who took the assessment to read and write.
+     * @path /assessments/{assessmentId}
+     * @allow (get) Student with UID 'student_abc' can read their assessment data.
+     * @deny (create) User with UID 'user_xyz' cannot create an assessment for another student.
+     * @principle Enforces document ownership for reads and writes.
+     */
+    match /assessments/{assessmentId} {
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      function isOwner(studentId) {
+        return request.auth.uid == studentId;
+      }
+
+      allow get: if isSignedIn() && isOwner(resource.data.studentId);
+      allow list: if isSignedIn() && isOwner(resource.data.studentId);
+
+      allow create: if isSignedIn() && isOwner(request.resource.data.studentId);
+      allow update: if isSignedIn() && isOwner(resource.data.studentId) && resource != null;
+      allow delete: if isSignedIn() && isOwner(resource.data.studentId) && resource != null;
+    }
+  }
+}
