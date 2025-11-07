@@ -32,7 +32,7 @@ export default function PricingPage() {
                     <CardTitle className="text-2xl font-headline">For Students</CardTitle>
                     <CardDescription>Individual access to all core features.</CardDescription>
                     <div className="mt-4">
-                        <span className="text-4xl font-bold">$5</span>
+                        <span className="text-4xl font-bold">₹400</span>
                         <span className="text-muted-foreground">/month</span>
                     </div>
                 </CardHeader>
