@@ -43,7 +43,7 @@ export default function ForumPage() {
                             <AvatarFallback>{topic.author.charAt(0)}</AvatarFallback>
                         </Avatar>
                         <div>
-                            <Link href="#" className="font-medium hover:underline">{topic.title}</Link>
+                            <Link href={`/forum/${topic.id}`} className="font-medium hover:underline">{topic.title}</Link>
                             <div className="text-sm text-muted-foreground">by {topic.author}</div>
                         </div>
                     </div>
