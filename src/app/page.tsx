@@ -115,19 +115,6 @@ export default function Home() {
             </div>
           </div>
         </section>
-
-         <section className="py-20 md:py-24">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
-             <h2 className="text-3xl md:text-4xl font-bold font-headline mb-4">Trusted by Students & Institutions</h2>
-             <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-12">We are committed to providing a secure and effective platform for mental health support.</p>
-             <div className="flex justify-center items-center gap-4">
-                <div className="flex items-center gap-1">
-                    {[...Array(5)].map((_, i) => <Star key={i} className="h-5 w-5 text-yellow-400 fill-yellow-400" />)}
-                </div>
-                <p className="font-medium">4.9/5.0 rating from 1,000+ student reviews</p>
-             </div>
-          </div>
-        </section>
       </main>
 
       <footer className="bg-secondary/50">
