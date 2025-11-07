@@ -16,9 +16,11 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
+import { useUser } from '@/firebase';
 
 
 export default function SettingsPage() {
+  const { user } = useUser();
 
   return (
     <div className="flex justify-center items-start py-8 px-4">
@@ -54,7 +56,7 @@ export default function SettingsPage() {
                 <h3 className="text-lg font-medium">Account</h3>
                  <div className="space-y-2">
                     <Label htmlFor="email">Email</Label>
-                    <Input id="email" type="email" defaultValue="jessica@example.com" disabled />
+                    <Input id="email" type="email" defaultValue={user?.email || ''} disabled />
                  </div>
                  <Button variant="outline">Change Password</Button>
             </div>

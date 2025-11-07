@@ -8,8 +8,8 @@ import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { triageSupportRequest, type TriageSupportRequestOutput } from '@/ai/flows/triage-support-requests';
 import { BrainCircuit, Send } from 'lucide-react';
-import { users } from '@/lib/data';
 import Link from 'next/link';
+import { useUser } from '@/firebase';
 
 type Message = {
   sender: 'user' | 'ai';
@@ -18,12 +18,19 @@ type Message = {
 };
 
 export default function ChatPage() {
-  const [messages, setMessages] = useState<Message[]>([
-    { sender: 'ai', text: `Hello ${users.currentUser.name}, I'm your AI support assistant. How are you feeling today? You can tell me anything that's on your mind.` }
-  ]);
+  const { user } = useUser();
+  const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
+  
+  useEffect(() => {
+    if (user && messages.length === 0) {
+      setMessages([
+        { sender: 'ai', text: `Hello ${user.displayName || 'there'}, I'm your AI support assistant. How are you feeling today? You can tell me anything that's on your mind.` }
+      ]);
+    }
+  }, [user, messages.length]);
 
   useEffect(() => {
     if (scrollAreaRef.current) {
@@ -53,7 +60,7 @@ export default function ChatPage() {
     }
   };
   
-  const { currentUser } = users;
+  const userInitial = user?.displayName ? user.displayName.charAt(0) : (user?.email ? user.email.charAt(0) : '?');
 
   return (
     <div className="h-[calc(100vh-8rem)]">
@@ -98,10 +105,10 @@ export default function ChatPage() {
                       </div>
                     )}
                   </div>
-                  {message.sender === 'user' && (
+                  {message.sender === 'user' && user && (
                      <Avatar className="h-9 w-9 border">
-                        <AvatarImage src={currentUser.avatarUrl} alt={currentUser.name} />
-                        <AvatarFallback>{currentUser.name.charAt(0)}</AvatarFallback>
+                        <AvatarImage src={user.photoURL || undefined} alt={user.displayName || ''} />
+                        <AvatarFallback>{userInitial}</AvatarFallback>
                     </Avatar>
                   )}
                 </div>

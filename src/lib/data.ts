@@ -20,13 +20,6 @@ export const assessmentQuestions = {
     ]
 };
 
-export const users = {
-    currentUser: {
-        name: "Jessica",
-        avatarUrl: getImage('user-avatar-1'),
-    }
-};
-
 export const counselors = [
     {
         id: '1',
@@ -49,7 +42,7 @@ export const resources = [
         title: 'Mindfulness Meditation for Beginners',
         description: 'A guided 10-minute meditation to help you find calm and focus.',
         imageUrl: getImage('resource-video'),
-        url: '#',
+        url: 'https://www.youtube.com/watch?v=O-6f5wQXSu8',
     },
     {
         id: '2',
@@ -57,7 +50,7 @@ export const resources = [
         title: 'Deep Sleep Relaxation',
         description: 'Calming sounds and gentle guidance to help you drift off to sleep.',
         imageUrl: getImage('resource-sleep'),
-        url: '#',
+        url: 'https://www.youtube.com/watch?v=_-yGk0G2vro',
     },
     {
         id: '3',
@@ -65,7 +58,7 @@ export const resources = [
         title: 'Managing Academic Stress',
         description: 'A practical guide with tips and techniques to handle pressure.',
         imageUrl: getImage('resource-guide'),
-        url: '#',
+        url: 'https://www.jedfoundation.org/resource/managing-academic-stress/',
     },
      {
         id: '4',
@@ -73,7 +66,7 @@ export const resources = [
         title: 'Understanding Anxiety',
         description: 'An introductory guide to what anxiety is and how to cope with it.',
         imageUrl: getImage('resource-anxiety'),
-        url: '#',
+        url: 'https://www.nimh.nih.gov/health/topics/anxiety-disorders',
     },
 ];
 
@@ -131,3 +124,11 @@ export const dashboardIssuesData = [
   { issue: 'Social Isolation', students: 200, fill: 'hsl(var(--chart-4))' },
   { issue: 'Depression', students: 150, fill: 'hsl(var(--chart-5))' },
 ];
+
+// This is no longer the source of truth for user data
+// export const users = {
+//     currentUser: {
+//         name: "Jessica",
+//         avatarUrl: getImage('user-avatar-1'),
+//     }
+// };

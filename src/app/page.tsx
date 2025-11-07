@@ -50,10 +50,10 @@ export default function Home() {
             <Link href="/pricing">Pricing</Link>
           </Button>
           <Button variant="outline" asChild>
-            <Link href="/dashboard">Login</Link>
+            <Link href="/login">Login</Link>
           </Button>
           <Button asChild>
-            <Link href="/dashboard">Get Started</Link>
+            <Link href="/signup">Get Started</Link>
           </Button>
         </nav>
       </header>

@@ -1,13 +1,16 @@
+'use client';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Activity, Users, BookOpen } from 'lucide-react';
 import { TrendsChart, IssuesChart } from '@/components/dashboard-charts';
+import { useUser } from '@/firebase';
 
 export default function DashboardPage() {
+  const { user } = useUser();
   return (
     <div className="flex-1 space-y-6">
       <div className="mb-8">
         <h1 className="text-3xl font-bold font-headline">Dashboard</h1>
-        <p className="text-muted-foreground">Welcome back, Jessica! Here's an overview of the platform's activity.</p>
+        <p className="text-muted-foreground">Welcome back, {user?.displayName || 'Student'}! Here's an overview of the platform's activity.</p>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
