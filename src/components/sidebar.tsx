@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { BookOpen, CheckCircle, LayoutDashboard, MessageSquare, TestTube2, Users, Star } from 'lucide-react';
+import { BookOpen, CheckCircle, LayoutDashboard, MessageSquare, TestTube2, Users, Star, User } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { AppLogo } from './app-logo';
 
@@ -13,6 +13,7 @@ const navItems = [
   { href: '/booking', icon: CheckCircle, label: 'Book a Counselor' },
   { href: '/resources', icon: BookOpen, label: 'Resources' },
   { href: '/forum', icon: Users, label: 'Peer Forum' },
+  { href: '/profile', icon: User, label: 'My Profile' },
   { href: '/pricing', icon: Star, label: 'Subscription' },
 ];
 
@@ -33,9 +34,28 @@ export function Sidebar() {
 
 export function SidebarNav() {
     const pathname = usePathname();
+    // Reorder nav items to place My Profile before Subscription
+    const profileItem = navItems.find(item => item.href === '/profile');
+    const pricingItem = navItems.find(item => item.href === '/pricing');
+    const otherItems = navItems.filter(item => item.href !== '/profile' && item.href !== '/pricing');
+    
+    let orderedNavItems = otherItems;
+    if (profileItem) {
+        const forumIndex = orderedNavItems.findIndex(item => item.href === '/forum');
+        if (forumIndex !== -1) {
+            orderedNavItems.splice(forumIndex + 1, 0, profileItem);
+        } else {
+            orderedNavItems.push(profileItem);
+        }
+    }
+    if (pricingItem) {
+        orderedNavItems.push(pricingItem);
+    }
+
+
     return (
         <nav className="grid items-start p-4 text-sm font-medium">
-          {navItems.map(({ href, icon: Icon, label }) => (
+          {orderedNavItems.map(({ href, icon: Icon, label }) => (
             <Link
               key={href}
               href={href}
