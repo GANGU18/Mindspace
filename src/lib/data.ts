@@ -49,6 +49,7 @@ export const resources = [
         title: 'Mindfulness Meditation for Beginners',
         description: 'A guided 10-minute meditation to help you find calm and focus.',
         imageUrl: getImage('resource-video'),
+        url: '#',
     },
     {
         id: '2',
@@ -56,6 +57,7 @@ export const resources = [
         title: 'Deep Sleep Relaxation',
         description: 'Calming sounds and gentle guidance to help you drift off to sleep.',
         imageUrl: getImage('resource-sleep'),
+        url: '#',
     },
     {
         id: '3',
@@ -63,6 +65,7 @@ export const resources = [
         title: 'Managing Academic Stress',
         description: 'A practical guide with tips and techniques to handle pressure.',
         imageUrl: getImage('resource-guide'),
+        url: '#',
     },
      {
         id: '4',
@@ -70,6 +73,7 @@ export const resources = [
         title: 'Understanding Anxiety',
         description: 'An introductory guide to what anxiety is and how to cope with it.',
         imageUrl: getImage('resource-anxiety'),
+        url: '#',
     },
 ];
 

@@ -44,7 +44,7 @@ export default function ResourcesPage() {
                     </CardContent>
                     <CardFooter className="p-4 bg-muted/50">
                         <Button variant="link" asChild className="p-0 font-semibold">
-                            <Link href="#">
+                            <Link href={resource.url} target="_blank">
                                 {resource.type === 'video' ? 'Watch Now' : resource.type === 'audio' ? 'Listen Now' : 'Read Guide'}
                                 <ArrowRight className="ml-2 h-4 w-4 transform transition-transform group-hover:translate-x-1" />
                             </Link>
