@@ -193,24 +193,42 @@
           "type": "string",
           "description": "Unique identifier for the ForumPost entity."
         },
-        "studentId": {
+        "title": {
           "type": "string",
-          "description": "Reference to Student. (Relationship: ForumPost N:1 Student)"
+          "description": "The title of the forum post."
         },
         "content": {
           "type": "string",
           "description": "The text content of the forum post."
         },
+        "studentId": {
+          "type": "string",
+          "description": "Reference to Student. (Relationship: ForumPost N:1 Student)"
+        },
+        "authorName": {
+          "type": "string",
+          "description": "The name of the student who created the post."
+        },
         "timestamp": {
           "type": "string",
           "description": "The date and time when the post was created.",
           "format": "date-time"
+        },
+        "category": {
+            "type": "string",
+            "description": "The category of the forum post."
+        },
+        "replies": {
+            "type": "number",
+            "description": "The number of replies to the forum post."
         }
       },
       "required": [
         "id",
-        "studentId",
+        "title",
         "content",
+        "studentId",
+        "authorName",
         "timestamp"
       ]
     },
