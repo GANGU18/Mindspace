@@ -3,7 +3,6 @@
 import { useParams } from 'next/navigation';
 import { forumTopics } from '@/lib/data';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, Send } from 'lucide-react';
 import Link from 'next/link';
@@ -47,9 +46,6 @@ export default function ForumTopicPage() {
         <CardHeader>
           <CardTitle className="text-2xl font-headline">{topic.title}</CardTitle>
           <div className="flex items-center gap-3 pt-2 text-sm text-muted-foreground">
-            <Avatar className="h-8 w-8">
-                <AvatarFallback>{topic.author.charAt(0)}</AvatarFallback>
-            </Avatar>
             <span>Posted by <span className="font-medium text-foreground">{topic.author}</span> &bull; {topic.lastPost}</span>
           </div>
         </CardHeader>
@@ -61,9 +57,6 @@ export default function ForumTopicPage() {
                 <div className="space-y-6">
                     {replies.map(reply => (
                          <div key={reply.id} className="flex items-start gap-4">
-                            <Avatar className="h-9 w-9 border">
-                                <AvatarFallback>{reply.author.charAt(0)}</AvatarFallback>
-                            </Avatar>
                             <div className="flex-1">
                                 <p className="font-semibold text-sm">{reply.author}</p>
                                 <p className="text-sm text-muted-foreground">{reply.text}</p>

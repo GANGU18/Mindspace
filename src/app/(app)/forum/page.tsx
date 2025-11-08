@@ -1,6 +1,5 @@
 'use client';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { forumTopics } from '@/lib/data';
@@ -38,9 +37,6 @@ export default function ForumPage() {
                 <TableRow key={topic.id}>
                     <TableCell>
                     <div className="flex items-center gap-4">
-                        <Avatar className="hidden h-10 w-10 sm:flex">
-                            <AvatarFallback>{topic.author.charAt(0)}</AvatarFallback>
-                        </Avatar>
                         <div>
                             <Link href={`/forum/${topic.id}`} className="font-medium hover:underline">{topic.title}</Link>
                             <div className="text-sm text-muted-foreground">by {topic.author}</div>
