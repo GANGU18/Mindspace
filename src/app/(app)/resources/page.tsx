@@ -1,6 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { resources } from '@/lib/data';
-import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
 import { PlayCircle, Mic, BookText, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
@@ -23,13 +22,7 @@ export default function ResourcesPage() {
             {resources.map(resource => (
                 <Card key={resource.id} className="overflow-hidden hover:shadow-primary/10 transition-shadow flex flex-col group">
                     <CardHeader className="p-0">
-                        <div className="relative h-48 w-full">
-                            <Image
-                                src={resource.imageUrl}
-                                alt={resource.description}
-                                fill
-                                style={{ objectFit: 'cover' }}
-                            />
+                        <div className="relative h-48 w-full bg-muted flex items-center justify-center">
                             <div className="absolute top-3 right-3">
                                 <Badge variant="secondary" className="capitalize backdrop-blur-sm bg-background/70 flex items-center gap-2">
                                     {typeIcons[resource.type]}

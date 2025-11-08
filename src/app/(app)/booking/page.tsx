@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { counselors } from '@/lib/data';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
@@ -47,7 +47,6 @@ export default function BookingPage() {
           <Card key={counselor.id} className="flex flex-col transition-shadow hover:shadow-lg">
             <CardHeader className="items-center text-center">
               <Avatar className="h-24 w-24 mb-4">
-                <AvatarImage src={counselor.avatarUrl} alt={counselor.name} />
                 <AvatarFallback>{counselor.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
               </Avatar>
               <CardTitle>{counselor.name}</CardTitle>

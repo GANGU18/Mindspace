@@ -1,7 +1,3 @@
-import placeHolderImages from './placeholder-images.json';
-
-const getImage = (id: string) => placeHolderImages.placeholderImages.find(p => p.id === id)?.imageUrl || `https://picsum.photos/seed/${id}/200/200`;
-
 export const assessmentQuestions = {
     gad7: [
         { id: 'q1', text: 'Feeling nervous, anxious, or on edge', },
@@ -25,13 +21,11 @@ export const counselors = [
         id: '1',
         name: 'Dr. Emily Carter',
         specialties: ['Anxiety', 'Stress Management', 'Relationships'],
-        avatarUrl: getImage('counselor-1'),
     },
     {
         id: '2',
         name: 'Dr. David Chen',
         specialties: ['Depression', 'Academic Pressure', 'Burnout'],
-        avatarUrl: getImage('counselor-2'),
     },
 ];
 
@@ -41,7 +35,6 @@ export const resources = [
         type: 'video',
         title: 'Mindfulness Meditation for Beginners',
         description: 'A guided 10-minute meditation to help you find calm and focus.',
-        imageUrl: getImage('resource-video'),
         url: 'https://www.youtube.com/watch?v=O-6f5wQXSu8',
     },
     {
@@ -49,7 +42,6 @@ export const resources = [
         type: 'audio',
         title: 'Deep Sleep Relaxation',
         description: 'Calming sounds and gentle guidance to help you drift off to sleep.',
-        imageUrl: getImage('resource-sleep'),
         url: 'https://www.youtube.com/watch?v=_-yGk0G2vro',
     },
     {
@@ -57,7 +49,6 @@ export const resources = [
         type: 'guide',
         title: 'Managing Academic Stress',
         description: 'A practical guide with tips and techniques to handle pressure.',
-        imageUrl: getImage('resource-guide'),
         url: 'https://www.jedfoundation.org/resource/managing-academic-stress/',
     },
      {
@@ -65,7 +56,6 @@ export const resources = [
         type: 'guide',
         title: 'Understanding Anxiety',
         description: 'An introductory guide to what anxiety is and how to cope with it.',
-        imageUrl: getImage('resource-anxiety'),
         url: 'https://www.nimh.nih.gov/health/topics/anxiety-disorders',
     },
 ];
@@ -75,7 +65,6 @@ export const forumTopics = [
         id: '1',
         title: 'Feeling overwhelmed with final exams',
         author: 'Alex P.',
-        authorAvatar: getImage('user-avatar-1'),
         replies: 12,
         lastPost: '2 hours ago',
         category: 'Academic Stress',
@@ -84,7 +73,6 @@ export const forumTopics = [
         id: '2',
         title: 'How do you cope with social anxiety at university events?',
         author: 'Sarah J.',
-        authorAvatar: getImage('user-avatar-2'),
         replies: 8,
         lastPost: '5 hours ago',
         category: 'Social Life',
@@ -93,7 +81,6 @@ export const forumTopics = [
         id: '3',
         title: 'Tips for getting better sleep during stressful periods',
         author: 'Ben C.',
-        authorAvatar: getImage('user-avatar-3'),
         replies: 15,
         lastPost: '1 day ago',
         category: 'Wellness',
@@ -102,7 +89,6 @@ export const forumTopics = [
         id: '4',
         title: 'I feel like I don\'t belong here. Anyone else?',
         author: 'Maria G.',
-        authorAvatar: getImage('user-avatar-4'),
         replies: 25,
         lastPost: '2 days ago',
         category: 'Social Life',
@@ -112,11 +98,3 @@ export const forumTopics = [
 export const dashboardTrendsData: { date: string; Stress: number; Anxiety: number; Depression: number; }[] = [];
 
 export const dashboardIssuesData: { issue: string; students: number; fill: string; }[] = [];
-
-// This is no longer the source of truth for user data
-// export const users = {
-//     currentUser: {
-//         name: "Jessica",
-//         avatarUrl: getImage('user-avatar-1'),
-//     }
-// };

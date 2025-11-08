@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { useAuth, useFirestore, useUser } from '@/firebase';
 import { useToast } from '@/hooks/use-toast';
 import { Camera } from 'lucide-react';
@@ -124,13 +124,8 @@ export default function ProfilePage() {
           <div className="flex items-center gap-6">
             <div className="relative">
                 <Avatar className="h-24 w-24">
-                    <AvatarImage src={user.photoURL || undefined} alt={displayName} />
                     <AvatarFallback>{userInitial.toUpperCase()}</AvatarFallback>
                 </Avatar>
-                <Button variant="outline" size="icon" className="absolute -bottom-2 -right-2 rounded-full h-8 w-8 bg-background hover:bg-muted">
-                    <Camera className="h-4 w-4" />
-                    <span className="sr-only">Change Photo</span>
-                </Button>
             </div>
             <div className="space-y-1">
                 <h2 className="text-2xl font-bold">{displayName}</h2>

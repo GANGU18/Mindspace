@@ -3,7 +3,7 @@
 import { useParams } from 'next/navigation';
 import { forumTopics } from '@/lib/data';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
-import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, Send } from 'lucide-react';
 import Link from 'next/link';
@@ -31,8 +31,8 @@ export default function ForumTopicPage() {
   }
 
   const replies = [
-    { id: 'r1', author: 'Michael R.', text: "I totally get this. The pressure is immense. I've been trying to break down my study sessions into smaller chunks with breaks in between. It seems to help a bit.", authorAvatar: 'https://picsum.photos/seed/5/200/200' },
-    { id: 'r2', author: 'Jessica L.', text: "Don't forget to take time for yourself! Even a 15-minute walk outside can make a huge difference for me.", authorAvatar: 'https://picsum.photos/seed/6/200/200' },
+    { id: 'r1', author: 'Michael R.', text: "I totally get this. The pressure is immense. I've been trying to break down my study sessions into smaller chunks with breaks in between. It seems to help a bit." },
+    { id: 'r2', author: 'Jessica L.', text: "Don't forget to take time for yourself! Even a 15-minute walk outside can make a huge difference for me." },
   ];
 
   return (
@@ -48,7 +48,6 @@ export default function ForumTopicPage() {
           <CardTitle className="text-2xl font-headline">{topic.title}</CardTitle>
           <div className="flex items-center gap-3 pt-2 text-sm text-muted-foreground">
             <Avatar className="h-8 w-8">
-                <AvatarImage src={topic.authorAvatar} alt={topic.author} />
                 <AvatarFallback>{topic.author.charAt(0)}</AvatarFallback>
             </Avatar>
             <span>Posted by <span className="font-medium text-foreground">{topic.author}</span> &bull; {topic.lastPost}</span>
@@ -63,7 +62,6 @@ export default function ForumTopicPage() {
                     {replies.map(reply => (
                          <div key={reply.id} className="flex items-start gap-4">
                             <Avatar className="h-9 w-9 border">
-                                <AvatarImage src={reply.authorAvatar} alt={reply.author} />
                                 <AvatarFallback>{reply.author.charAt(0)}</AvatarFallback>
                             </Avatar>
                             <div className="flex-1">

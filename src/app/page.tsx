@@ -2,9 +2,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { CheckCircle, MessageSquare, BookOpen, Users, LayoutDashboard, TestTube2, Star } from 'lucide-react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { AppLogo } from '@/components/app-logo';
-import placeHolderImage from '@/lib/placeholder-images.json';
 
 const features = [
   {
@@ -40,7 +38,6 @@ const features = [
 ];
 
 export default function Home() {
-  const heroImage = placeHolderImage.placeholderImages.find(p => p.id === "hero-landing");
   return (
     <div className="flex flex-col min-h-screen">
       <header className="container mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
@@ -77,17 +74,8 @@ export default function Home() {
                 </Button>
               </div>
             </div>
-            <div className="relative h-80 w-full rounded-2xl overflow-hidden shadow-2xl">
-              {heroImage && (
-                <Image
-                  src={heroImage.imageUrl}
-                  alt={heroImage.description}
-                  fill
-                  style={{ objectFit: 'cover' }}
-                  data-ai-hint={heroImage.imageHint}
-                  priority
-                />
-              )}
+            <div className="relative h-80 w-full rounded-2xl overflow-hidden shadow-2xl bg-muted">
+              {/* Image Removed */}
             </div>
           </div>
         </section>
