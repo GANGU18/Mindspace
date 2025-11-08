@@ -95,6 +95,18 @@ export const forumTopics = [
     },
 ];
 
-export const dashboardTrendsData: { date: string; Stress: number; Anxiety: number; Depression: number; }[] = [];
+export const dashboardTrendsData = [
+  { date: 'Jan', Stress: 32, Anxiety: 45, Depression: 28 },
+  { date: 'Feb', Stress: 41, Anxiety: 52, Depression: 35 },
+  { date: 'Mar', Stress: 55, Anxiety: 60, Depression: 48 },
+  { date: 'Apr', Stress: 48, Anxiety: 55, Depression: 42 },
+  { date: 'May', Stress: 60, Anxiety: 68, Depression: 55 },
+];
 
-export const dashboardIssuesData: { issue: string; students: number; fill: string; }[] = [];
+export const dashboardIssuesData = [
+  { issue: 'Academic Stress', students: 186 },
+  { issue: 'Anxiety', students: 167 },
+  { issue: 'Sleep Problems', students: 124 },
+  { issue: 'Social Isolation', students: 98 },
+  { issue: 'Depression', students: 82 },
+];

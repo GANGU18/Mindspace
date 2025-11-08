@@ -3,6 +3,7 @@
 import { Bar, BarChart, CartesianGrid, Line, LineChart, XAxis, YAxis } from 'recharts';
 import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent } from '@/components/ui/chart';
 import type { ChartConfig } from '@/components/ui/chart';
+import { dashboardIssuesData, dashboardTrendsData } from '@/lib/data';
 
 const trendsChartConfig = {
   Stress: {
@@ -31,7 +32,6 @@ const issuesChartConfig = {
 } satisfies ChartConfig;
 
 export function TrendsChart() {
-  const dashboardTrendsData: { date: string; Stress: number; Anxiety: number; Depression: number; }[] = [];
   return (
     <ChartContainer config={trendsChartConfig} className="min-h-[200px] w-full">
       <LineChart
@@ -67,7 +67,6 @@ export function TrendsChart() {
 
 
 export function IssuesChart() {
-    const dashboardIssuesData: { issue: string; students: number; fill: string; }[] = [];
     return (
       <ChartContainer config={issuesChartConfig} className="min-h-[200px] w-full aspect-auto h-[350px]">
         <BarChart accessibilityLayer data={dashboardIssuesData} layout="vertical" margin={{ right: 20 }}>
@@ -86,7 +85,11 @@ export function IssuesChart() {
             cursor={false}
             content={<ChartTooltipContent indicator="line" hideLabel />}
           />
-          <Bar dataKey="students" layout="vertical" radius={5} />
+          <Bar dataKey="students" layout="vertical" radius={5}>
+            {dashboardIssuesData.map((entry) => (
+                <Bar key={entry.issue} dataKey="students" fill={`var(--color-${entry.issue.replace(/ /g, '')})`} />
+            ))}
+          </Bar>
         </BarChart>
       </ChartContainer>
     );
